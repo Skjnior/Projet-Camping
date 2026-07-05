@@ -31,22 +31,22 @@ Le bungalow type reproduit le **confort d'un mobil-home européen de 30 m²** en
 
 ## 3. Plan RDC — Cotes détaillées
 
-![Plan RDC bungalow type B-30 — échelle 1:50](./schemas/03-bungalow-plan-rdc.png)
+![Plan RDC bungalow type B-30 — echelle 1:50 — Plan A-03](https://raw.githubusercontent.com/Skjnior/Projet-Camping/main/docs/schemas/03-bungalow-plan-rdc.png)
 
-*Plan architectural coté — 2 chambres, salon/cuisine, SDB, terrasse 3 m²*
+*Plan coté conforme NF — cartouche, cotes en mm, symboles portes/fenêtres/SDB*
 
 ---
 
 ## 4. Décomposition des surfaces
 
-| Pièce | Surface (m²) | % |
-|-------|-------------|---|
-| Chambre 1 | 9,00 | 30,0 % |
-| Chambre 2 | 7,50 | 25,0 % |
-| Salon / cuisine | 13,50 | 45,0 % |
-| Salle d'eau | 3,00 | (incluse salon) |
-| **Total habitable** | **30,00** | **100 %** |
-| Terrasse | 3,00 | — |
+| Pièce | Dimensions | Surface (m²) |
+|-------|-----------|-------------|
+| Chambre 1 | 3,00 x 2,50 m | 7,50 |
+| Chambre 2 | 2,50 x 2,50 m | 6,25 |
+| Salle d'eau | 2,00 x 2,40 m | 4,80 |
+| Salon / cuisine | 7,50 x 1,50 m | 11,25 |
+| **Total habitable** | **7,50 x 4,00 m** | **30,00** |
+| Terrasse | 1,50 x 2,00 m | 3,00 |
 
 ---
 

@@ -139,13 +139,22 @@ Point de regroupement 200 m2, 98 extincteurs, ordre d'evacuation C → B → A �
 
 ---
 
-## Regenerer les schemas
+## Standards graphiques appliqués
 
-```bash
-python3 scripts/generate_schemas.py
-```
+Tous les plans dans `docs/schemas/` respectent les conventions suivantes :
 
-Les fichiers PNG sont exportes dans `docs/schemas/` a 200 DPI.
+| Element | Norme / convention |
+|---------|-------------------|
+| Cartouche | Coin inferieur droit — projet, titre, echelle, date, n° plan, revision |
+| Echelle | Indiquee sur chaque plan (1:50 logements, 1:500 masse, 1:200 hub) |
+| Cotes | Lignes bleues ISO, valeurs en mm (plans architecte) ou m (masse) |
+| Fleche Nord | Presente sur plans de masse, zonage, RDC |
+| Barre d'echelle | Graphique sur plan de masse et RDC |
+| Symboles | Portes (arc 90°), fenetres (bleu), WC/douche, murs pleins |
+| Export | PNG 300 DPI — lisible sur GitHub et impression A3 |
+| Numerotation | A-01 a A-09 (plan de masse → evacuation) |
+
+Regenerer : `python3 scripts/generate_schemas.py`
 
 ---
 
