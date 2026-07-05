@@ -28,7 +28,7 @@ Inspiré des campings européens de référence (Le Devançon, Les Marmottes, Id
 
 ## 3. Plan de zonage coloré
 
-![Plan de zonage fonctionnel — échelle 1:500](./schemas/02-zonage.png)
+![Plan de zonage fonctionnel — echelle 1:500](https://raw.githubusercontent.com/Skjnior/Projet-Camping/main/docs/schemas/02-zonage.png)
 
 *Répartition des zones A (logements), B, C, hub central H, technique T et végétal V*
 

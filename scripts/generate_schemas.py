@@ -330,29 +330,37 @@ def gen_plan_masse():
 
 
 def gen_zonage():
-    fig, ax = setup_ax("PLAN DE ZONAGE FONCTIONNEL", "Échelle 1:500", figsize=(14, 10), xlim=(-5, 105), ylim=(-5, 85))
+    fig, ax = setup_ax("PLAN DE ZONAGE FONCTIONNEL", "Echelle 1:500 — Camping Guinee 3 ha", figsize=(14, 11), xlim=(-2, 102), ylim=(-8, 92))
 
-    zones = [
-        (5, 55, 90, 25, ZONE_C, "Z-C\nSECTEUR C\n16 bungalows\n6 400 m²"),
-        (5, 38, 90, 14, ROAD_FILL, "VOIRIE\n6 m"),
-        (5, 21, 90, 14, ZONE_B, "Z-B\nSECTEUR B\n17 bungalows\n6 800 m²"),
-        (5, 8, 90, 10, ROAD_FILL, "VOIRIE\n6 m"),
-        (5, -2, 90, 8, ZONE_A, "Z-A\nSECTEUR A\n17 bungalows\n6 800 m²"),
+    # Layout vertical sans chevauchement (bas -> haut)
+    layout = [
+        (5, 78, 90, 10, ZONE_C, "Z-C  SECTEUR C\n16 bungalows  |  6 400 m2"),
+        (5, 72, 90, 4, ROAD_FILL, "VOIRIE PRINCIPALE  —  6 m"),
+        (5, 58, 90, 12, ZONE_B, "Z-B  SECTEUR B\n17 bungalows  |  6 800 m2"),
+        (5, 52, 90, 4, ROAD_FILL, "VOIRIE PRINCIPALE  —  6 m"),
+        (5, 38, 90, 12, ZONE_A, "Z-A  SECTEUR A\n17 bungalows (2 PMR)  |  6 800 m2"),
+        (5, 22, 90, 14, ZONE_H, "Z-H  HUB CENTRAL  —  2 400 m2\nAccueil  |  Piscine  |  Restaurant  |  Sanitaires  |  Aire jeux"),
+        (5, 10, 90, 8, ZONE_T, "Z-T  ACCES & TECHNIQUE\nEntree  |  Guerite  |  Parking visiteurs  |  Local technique"),
     ]
 
-    for x, y, w, h, color, label in zones:
-        ax.add_patch(Rectangle((x, y), w, h, facecolor=color, edgecolor=WALL, linewidth=2, alpha=0.7))
-        ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=9, fontweight="bold")
+    for x, y, w, h, color, label in layout:
+        ax.add_patch(Rectangle((x, y), w, h, facecolor=color, edgecolor=WALL, linewidth=2, alpha=0.85))
+        ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=10, fontweight="bold", linespacing=1.4)
 
-    # Hub
-    ax.add_patch(FancyBboxPatch((25, 28), 50, 8, boxstyle="round,pad=0.3", facecolor=ZONE_H, edgecolor=WALL, linewidth=2))
-    ax.text(50, 32, "Z-H  HUB CENTRAL\nAccueil • Piscine • Restaurant • Sanitaires • Aire jeux\n2 400 m²", ha="center", va="center", fontsize=8, fontweight="bold")
+    # Zone vegetale laterale
+    ax.add_patch(Rectangle((0, 38), 4, 50, facecolor=GREEN, edgecolor=WALL, linewidth=1.5, alpha=0.7))
+    ax.text(2, 63, "Z-V\nVegetal\nTampon", ha="center", va="center", fontsize=8, fontweight="bold", rotation=90)
 
-    ax.add_patch(Rectangle((80, 30), 12, 6, facecolor=ZONE_T, edgecolor=WALL, linewidth=1.5))
-    ax.text(86, 33, "Z-T\nTechnique\nParking", ha="center", va="center", fontsize=7)
-
-    ax.add_patch(Rectangle((0, 65), 15, 18, facecolor=GREEN, edgecolor=WALL, linewidth=1.5, alpha=0.6))
-    ax.text(7.5, 74, "Z-V\nVégétal\nTampon", ha="center", va="center", fontsize=8, fontweight="bold")
+    # Legende
+    legend_items = [
+        mpatches.Patch(facecolor=ZONE_A, edgecolor=WALL, label="Z-A Logements (17)"),
+        mpatches.Patch(facecolor=ZONE_B, edgecolor=WALL, label="Z-B Logements (17)"),
+        mpatches.Patch(facecolor=ZONE_C, edgecolor=WALL, label="Z-C Logements (16)"),
+        mpatches.Patch(facecolor=ZONE_H, edgecolor=WALL, label="Z-H Hub central"),
+        mpatches.Patch(facecolor=ZONE_T, edgecolor=WALL, label="Z-T Technique"),
+        mpatches.Patch(facecolor=GREEN, edgecolor=WALL, label="Z-V Vegetal"),
+    ]
+    ax.legend(handles=legend_items, loc="upper right", fontsize=8, framealpha=0.95, title="Legende")
 
     save(fig, "02-zonage.png")
 
